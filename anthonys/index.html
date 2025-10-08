@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Universe - [Cyber Protocol]</title>
+    <style>
+        /* --- Base Styles --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif;}
+        body {
+            background: #06141b; 
+            color: #00ff99; 
+            overflow-x: hidden; 
+            position: relative;
+        }
+
+        /* --- Data Pulse Scroll Indicator --- */
+        #data-pulse {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px; 
+            width: 0%; 
+            background: linear-gradient(90deg, #4a00e0, #00ff99, #4a00e0);
+            box-shadow: 0 0 10px #00ff99;
+            z-index: 9999; 
+            transition: width 0.1s linear;
+            pointer-events: none;
+        }
+
+        /* --- Animated Tech Background --- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(0,255,153,0.1) 0%, transparent 80%),
+                         repeating-linear-gradient(90deg, #00ff9910, #00ff9910 1px, transparent 1px, transparent 20px),
+                         repeating-linear-gradient(0deg, #00ff9910, #00ff9910 1px, transparent 1px, transparent 20px);
+            pointer-events: none;
+            z-index: 0;
+            animation: backgroundMove 30s linear infinite;
+            transform: translateZ(-1px) scale(2); 
+            perspective: 1px;
+        }
+        @keyframes backgroundMove {
+            0% {transform: translate(0,0) translateZ(-1px) scale(2);} 
+            100% {transform: translate(-20px, -20px) translateZ(-1px) scale(2);} 
+        }
+
+        /* --- General Section Reveal --- */
+        header, nav, section, footer {opacity: 0; transform: translateY(50px); transition: opacity 1.0s ease, transform 1.0s ease; z-index:1; position: relative;}
+        
+        /* --- Header Section --- */
+        header {text-align: center; padding: 100px 20px 80px;}
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em; 
+            background: linear-gradient(90deg, #00ff99, #4a00e0); 
+            -webkit-background-clip: text; 
+            color: transparent; 
+            animation: glow 1.5s infinite alternate;
+            font-weight: 900; 
+            transition: transform 0.3s ease-in-out;
+            position: relative; 
+        }
+        
+        /* Glitch animation styles (Glitching Text is unchanged) */
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text); 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            text-shadow: 
+                0 0 1px #4a00e0,
+                0 0 5px #00ff99;
+            clip-path: inset(0 0 100% 0); 
+            transition: none;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #4a00e0;
+            animation: glitch-anim-left 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 1px 0 #00ff99;
+            animation: glitch-anim-right 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-left {
+            0%, 50%, 90% { clip-path: inset(0 0 100% 0); }
+            10%, 60% { clip-path: inset(50% 0 0 0); }
+            30%, 80% { clip-path: inset(0 0 50% 0); }
+        }
+        @keyframes glitch-anim-right {
+            0%, 50%, 90% { clip-path: inset(0 0 100% 0); }
+            20%, 70% { clip-path: inset(40% 0 10% 0); }
+            40%, 95% { clip-path: inset(10% 0 40% 0); }
+        }
+        
+        header h1:hover {
+            transform: scale(1.02);
+            filter: brightness(1.2);
+        }
+        header p {margin-top: 15px; font-size: 1.4em; opacity: 0.8;}
+        @keyframes glow {
+            from {text-shadow: 0 0 15px #00ff99;} 
+            to {text-shadow: 0 0 35px #4a00e0;}
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            position: sticky; top: 0; 
+            background: rgba(0,0,0,0.85); 
+            display: flex; 
+            justify-content: center; 
+            padding: 12px; 
+            z-index: 1000; 
+            backdrop-filter: blur(10px); 
+            border-bottom: 2px solid #4a00e0; 
+            box-shadow: 0 5px 15px rgba(0,255,153,0.2);
+            flex-wrap: nowrap;
+            /* FIX FOR MOBILE WIDTH OVERFLOW */
+            width: 100%; 
+            max-width: 100vw;
+            /* END FIX */
+        }
+        
+        #nav-items-container {
+            display: flex; 
+            justify-content: center;
+        }
+
+        nav a {
+            color: #00ff99; 
+            text-decoration: none; 
+            margin: 0 15px;
+            padding: 5px 10px;
+            transition: 0.4s; 
+            font-weight: bold; 
+            letter-spacing: 1px; 
+            text-transform: uppercase;
+        }
+        nav a:hover {color: #4a00e0; transform: scale(1.1);}
+
+        /* --- Quiz Button Style --- */
+        nav a#quiz-button {
+            color: #06141b; 
+            background-color: #00ff99; 
+            padding: 8px 18px; 
+            border-radius: 5px; 
+            font-family: 'Orbitron', sans-serif; 
+            font-weight: 700;
+            margin-left: 30px; 
+            box-shadow: 0 0 10px #00ff99, 0 0 20px #00ff99, 0 0 40px #4a00e0; 
+            border: 2px solid #4a00e0;
+            animation: pulseGlow 1.2s infinite alternate; 
+            flex-shrink: 0;
+        }
+
+        nav a#quiz-button:hover {
+            color: #fff;
+            background-color: #4a00e0; 
+            box-shadow: 0 0 5px #4a00e0, 0 0 20px #4a00e0, 0 0 30px #00ff99; 
+            transform: scale(1.15); 
+            animation: none; 
+        }
+        
+        @keyframes pulseGlow {
+            from {
+                box-shadow: 0 0 10px #00ff99, 0 0 20px #4a00e0;
+            } 
+            to {
+                box-shadow: 0 0 15px #00ff99, 0 0 30px #4a00e0;
+            }
+        }
+
+        /* --- HAMBURGER MENU STYLES (PC Hidden) --- */
+        #menu-toggle {
+            display: none; 
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+            align-self: center;
+            flex-shrink: 0;
+        }
+
+        #menu-toggle .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #00ff99;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 5px #00ff99;
+        }
+        
+        /* Burger Animation */
+        #main-nav.nav-open #menu-toggle .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        #main-nav.nav-open #menu-toggle .bar:nth-child(2) { opacity: 0; }
+        #main-nav.nav-open #menu-toggle .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+
+        /* --- Content Sections --- */
+        section {padding: 100px 20px; max-width: 1400px; margin: auto;}
+        h2 {text-align: center; margin-bottom: 60px; font-size: 3em; color: #4a00e0; text-shadow: 0 0 15px #00ff99; font-family: 'Orbitron', sans-serif;}
+        .cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;}
+        
+        /* --- Card Styles (Tech Look - Unchanged) --- */
+        .card {
+            background: rgba(1, 10, 15, 0.9); 
+            padding: 30px; 
+            border-radius: 10px; 
+            text-align: center; 
+            box-shadow: 0 0 15px rgba(0,255,153,0.5); 
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; 
+            border: 2px solid #00ff99; 
+            overflow: hidden;
+            position: relative; 
+        }
+        .card::before { 
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(74, 0, 224, 0.1), transparent 50%);
+            pointer-events: none;
+        }
+        .card:hover {
+            transform: translateY(-15px) scale(1.03); 
+            box-shadow: 0 0 35px #4a00e0, 0 0 5px #00ff99; 
+        }
+        .card img {
+            width: 90px; 
+            height: 90px; 
+            object-fit: contain; 
+            margin-bottom: 20px; 
+            filter: drop-shadow(0 0 8px #00ff99);
+        }
+        .card h3 {
+            color: #8be9fd; 
+            text-shadow: 0 0 8px #8be9fd, 0 0 15px rgba(74, 0, 224, 0.7); 
+            font-family: 'Orbitron', sans-serif; 
+            margin-bottom: 10px;
+        }
+        
+        /* --- AI Alignment Meter Styles (Unchanged) --- */
+        #alignment-meter-container {max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 60px;}
+        #alignment-status {font-family: 'Orbitron', sans-serif; font-size: 1.5em; margin-bottom: 20px; color: #00ff99; text-shadow: 0 0 5px #00ff99;}
+        .meter-bar-container {width: 100%; height: 30px; background: rgba(0,0,0,0.5); border: 2px solid #4a00e0; border-radius: 15px; overflow: hidden; margin-bottom: 20px; box-shadow: inset 0 0 10px rgba(0,255,153,0.3);}
+        #alignment-bar {height: 100%; width: 50%; transition: width 0.5s ease-out, background-color 0.5s ease-out, box-shadow 0.5s ease-out; background-color: #f7b32b; box-shadow: 0 0 10px #f7b32b;}
+        .alignment-actions button {background: #4a00e0; color: #fff; border: 2px solid #00ff99; padding: 10px 20px; margin: 5px; cursor: pointer; font-family: 'Orbitron', sans-serif; transition: background 0.3s, transform 0.3s, box-shadow 0.3s; border-radius: 5px;}
+        .alignment-actions button:hover {background: #00ff99; color: #06141b; box-shadow: 0 0 15px #00ff99; transform: translateY(-2px);}
+        .feedback-message {margin-top: 20px; padding: 15px; border: 1px solid #ff3366; background: rgba(255, 51, 102, 0.1); color: #ff3366; border-radius: 5px; font-style: italic; min-height: 50px;}
+        
+        /* --- AI Helper Chatbot Styles (Unchanged) --- */
+        
+        /* API Warning Box */
+        .api-warning {
+            color: #ff3366; 
+            background: rgba(255, 51, 102, 0.1); 
+            border: 2px solid #ff3366;
+            padding: 15px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9em;
+            text-shadow: 0 0 5px #ff3366;
+            text-align: center;
+            line-height: 1.4;
+            animation: pulseWarning 1.5s infinite alternate;
+        }
+        @keyframes pulseWarning {
+            from {opacity: 0.8;} 
+            to {opacity: 1;}
+        }
+
+        #chatbot-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: rgba(1, 10, 15, 0.9);
+            border: 2px solid #00ff99;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+            box-shadow: 0 0 20px rgba(0,255,153,0.3);
+        }
+
+        .chat-window {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+            display: flex; 
+            flex-direction: column;
+        }
+        .chat-window::-webkit-scrollbar {width: 8px;}
+        .chat-window::-webkit-scrollbar-thumb {background: #4a00e0; border-radius: 4px;}
+        .chat-window::-webkit-scrollbar-track {background: #06141b;}
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 85%;
+            word-wrap: break-word; 
+        }
+
+        .user-message {
+            background: #4a00e0;
+            color: #fff;
+            margin-left: auto;
+            text-align: right;
+            border-bottom-right-radius: 0;
+            box-shadow: 0 0 5px #4a00e0;
+        }
+
+        .ai-message {
+            background: #00ff99;
+            color: #06141b;
+            margin-right: auto;
+            text-align: left;
+            border-bottom-left-radius: 0;
+            box-shadow: 0 0 5px #00ff99;
+            font-style: italic;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #4a00e0;
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            padding: 15px;
+            border: none;
+            background: #06141b;
+            color: #00ff99;
+            font-family: 'Courier New', monospace;
+            outline: none;
+        }
+
+        #send-button {
+            background: #4a00e0;
+            color: #fff;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            transition: background 0.3s;
+        }
+
+        #send-button:hover {
+            background: #00ff99;
+            color: #06141b;
+        }
+        
+        /* --- Timeline Styles (Roadmap Section) - MODIFIED FOR SINGLE COLUMN DEFAULT --- */
+        .timeline {position: relative; margin: 50px 0; padding: 20px 0;}
+        
+        /* Vertical line: always on the left for a unified column */
+        .timeline::before {
+            content: ''; 
+            position: absolute; 
+            left: 20px; 
+            top: 0; 
+            transform: translateX(0); 
+            width: 6px; 
+            height: 100%; 
+            background: linear-gradient(to bottom, #00ff99, #4a00e0);
+        }
+        
+        .timeline-item {
+            position: relative; 
+            width: 100%; /* Always full width */
+            left: 0; /* Always left aligned */
+            padding: 20px 20px 20px 60px; /* Padding on the left to clear the line */
+            text-align: left; /* Content always left aligned */
+        }
+        
+        /* Timeline marker circle: Aligned with the left vertical line */
+        .timeline-item::after {
+            content: ''; 
+            position: absolute; 
+            top: 25px; 
+            left: 10px; /* Matches the line position (20px - 25px/2) approx */
+            width: 25px; 
+            height: 25px; 
+            background: #4a00e0; 
+            border: 3px solid #00ff99; 
+            border-radius: 50%; 
+            z-index: 2;
+        }
+        
+        /* Removed .timeline-item.left and .timeline-item.right positioning overrides */
+        
+        /* Timeline content box */
+        .timeline-item div {
+            background: rgba(1, 10, 15, 0.8); 
+            padding: 15px; 
+            border-radius: 5px; 
+            box-shadow: 0 0 10px rgba(74, 0, 224, 0.5);
+            border: 1px solid #00ff99;
+            transition: transform 0.3s;
+        }
+        .timeline-item div:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 0 20px #00ff99, 0 0 5px #4a00e0;
+        }
+        .timeline-item h3 {font-family: 'Orbitron', sans-serif; color: #00ff99;}
+
+        /* --- Fun Zone, Loading - Unchanged --- */
+        #fun-zone {text-align: center;}
+        #circuit-grid-container {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            width: 80%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #4a00e0;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,255,153,0.3);
+        }
+        .circuit-cell {
+            width: 40px; 
+            height: 40px;
+            background: #06141b;
+            border: 1px solid rgba(0,255,153,0.2);
+            border-radius: 3px;
+            transition: background 0.2s ease-out, box-shadow 0.2s ease-out;
+            cursor: pointer;
+        }
+        .circuit-cell.active {
+            background: #00ff99;
+            box-shadow: 0 0 10px #00ff99, 0 0 20px #4a00e0;
+        }
+        .circuit-cell:hover {
+            background: #4a00e0;
+            box-shadow: 0 0 10px #4a00e0;
+        }
+        footer {text-align: center; background: rgba(0,0,0,0.85); border-top:2px solid #4a00e0; position: relative;}
+        
+        /* --- Dynamic Binary Status Bar (Unchanged) --- */
+        #binary-status-bar {
+            background: #06141b;
+            color: #00ff99;
+            font-family: 'monospace', 'Courier New', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            border-top: 1px solid #00ff9930;
+            padding: 3px 0;
+        }
+        #binary-stream {
+            display: inline-block;
+            animation: binary-scroll 10s linear infinite;
+        }
+        @keyframes binary-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .footer-content-wrapper {
+            padding: 40px;
+        }
+        footer p {opacity: 0.7;}
+
+        /* --- Loading Screen (Unchanged PC/Default) --- */
+        #loading-screen {position: fixed; top:0; left:0; width:100%; height:100%; background:#000000; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:2000; transition: opacity 0.5s ease;}
+        .loader-circle {width:80px; height:80px; border:8px solid #00ff99; border-top:8px solid #4a00e0; border-radius:50%; animation: spin 0.8s linear infinite;}
+        .loader-text {margin-top:30px; font-family: 'Orbitron', sans-serif; font-size:1.8em; color:#00ff99; animation: flash 0.5s linear infinite;}
+        .loader-bar-container {width: 70%; height: 15px; background: rgba(74, 0, 224, 0.2); border-radius:7px; margin-top: 30px; overflow:hidden; border: 1px solid #4a00e0;}
+        .loader-bar {
+            width: 0%; 
+            height: 100%; 
+            background: linear-gradient(90deg, #00ff99, #4a00e0); 
+        }
+        @keyframes spin {0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+        @keyframes flash {0%,100%{opacity:0.3;}50%{opacity:1;}}
+        
+        /* --- Responsive Adjustments (No timeline overrides needed here now) --- */
+        @media (max-width: 768px) {
+            header h1 {font-size: 2.8em;}
+            header p {font-size: 1.1em;}
+            h2 {font-size: 2em;}
+            .cards {grid-template-columns: 1fr;}
+            
+            /* --- HAMBURGER MENU MOBILE STYLES --- */
+            nav {
+                justify-content: space-between;
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                align-items: center;
+                height: auto;
+                position: relative;
+            }
+            #menu-toggle {
+                display: block; 
+                order: 3;
+            }
+            #nav-items-container {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(0,0,0,0.95);
+                border-top: 1px solid #4a00e0;
+                box-shadow: 0 5px 15px rgba(0,255,153,0.2);
+                z-index: 999;
+                padding: 10px 0;
+            }
+            #main-nav.nav-open #nav-items-container {
+                display: flex;
+            }
+            #nav-items-container a {
+                margin: 5px 0;
+                padding: 8px 20px;
+                width: 100%;
+                text-align: center;
+            }
+            nav a#quiz-button {
+                order: 1;
+                margin-left: 0;
+            }
+            
+            /* Chatbot Mobile Adjustments */
+            #chatbot-container {
+                height: 350px;
+                max-width: 95%;
+            }
+
+            #circuit-grid-container {width: 95%; grid-template-columns: repeat(6, 1fr);} 
+            .circuit-cell {width: 30px; height: 30px;}
+        }
+
+        @media (max-width: 480px) {
+            /* Aggressive adjustments for very small screens (like 4-inch phones) */
+            header h1 {font-size: 1.6em;}
+            header p {font-size: 0.9em;}
+            h2 {font-size: 1.4em;}
+            .card {padding: 15px;}
+            .card img {width: 60px; height: 60px;}
+
+            /* LOADING SCREEN FIX */
+            .loader-circle {
+                width: 50px; 
+                height: 50px; 
+                border: 5px solid #00ff99; 
+                border-top: 5px solid #4a00e0;
+            }
+            .loader-text {
+                margin-top: 15px; 
+                font-size: 1em; 
+            }
+            .loader-bar-container {
+                width: 80%; 
+                height: 10px; 
+                margin-top: 15px;
+            }
+
+            /* Further adjustment for circuit grid */
+            #circuit-grid-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2px;
+            }
+            .circuit-cell {width: 40px; height: 40px;} 
+            
+            /* Chatbot Mobile Adjustments */
+            #chatbot-container {
+                height: 300px;
+            }
+            .chat-window {
+                font-size: 0.8em;
+            }
+            #chat-input {
+                padding: 10px;
+            }
+            .api-warning {
+                padding: 10px;
+                font-size: 0.8em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="data-pulse"></div>
+
+    <div id="loading-screen">
+        <div class="loader-circle"></div>
+        <div class="loader-text">INITIALIZING AI UNIVERSE PROTOCOL...</div>
+        <div class="loader-bar-container"><div class="loader-bar"></div></div>
+    </div>
+
+    <header>
+        <h1 class="glitch-text" data-text="Welcome to the AI Universe">Welcome to the AI Universe</h1>
+        <p>Exploring Artificial Intelligence, its impact, and the future it creates.</p>
+    </header>
+
+    <nav id="main-nav">
+        <a href="quiz.html" id="quiz-button">🤖 AI QUIZ</a>
+        
+        <button id="menu-toggle" aria-label="Toggle navigation menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div id="nav-items-container">
+            <a href="#about">About AI</a>
+            <a href="#applications">Applications</a>
+            <a href="#future">Future</a>
+            <a href="#ethics">Ethics</a>
+            <a href="#fun-zone">Fun Zone</a> 
+            <a href="#helper">AI Helper</a> 
+        </div>
+    </nav>
+
+    <section id="about" class="reveal">
+        <h2>What is AI?</h2>
+        <div class="cards">
+            <div class="card" data-vault-key="1"> <img src="https://img.icons8.com/fluency/96/robot-2.png" alt="AI Robot">
+                <h3>Intelligence Core</h3>
+                <p>AI simulates human intelligence — learning, reasoning, and adapting to new information.</p>
+            </div>
+            <div class="card" data-vault-key="2"> <img src="https://letstalkscience.ca/sites/default/files/2021-01/Robot_thinking.jpg" alt="Machine Learning">
+                <h3>Machine Learning</h3>
+                <p>ML allows computers to learn from data and improve their performance without explicit programming.</p>
+            </div>
+            <div class="card" data-vault-key="3"> <img src="https://img.icons8.com/fluency/96/artificial-intelligence.png" alt="Neural Networks">
+                <h3>Neural Networks</h3>
+                <p>Inspired by the human brain, neural networks process information in interconnected layers.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="applications" class="reveal">
+        <h2>AI in Our World</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2235/2235061.png" alt="Autonomous Car">
+                <h3>Autonomous Systems</h3>
+                <p>Self-driving cars and delivery robots use AI for real-time decision-making and navigation.</p>
+            </div>
+            <div class="card">
+                <img src="https://uxwing.com/wp-content/themes/uxwing/download/medical-science-lab/health-care-icon.png" alt="Medical Icon">
+                <h3>Healthcare Diagnostics</h3>
+                <p>AI analyzes medical images (MRI, X-ray) to detect diseases faster and more accurately than humans.</p>
+            </div>
+            <div class="card">
+                <img src="https://img.icons8.com/fluency/96/data-configuration.png" alt="Data Configuration">
+                <h3>Data Analysis</h3>
+                <p>Used extensively in finance for fraud detection, algorithmic trading, and personalized recommendations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="future" class="reveal">
+        <h2>The AI Roadmap</h2>
+        <div class="timeline">
+            <!-- 2025: Advanced Generative AI (Right) -->
+            <div class="timeline-item right">
+                <div>
+                    <h3>2025: Advanced Generative AI</h3>
+                    <p>Models are capable of creating hyper-realistic, customizable media (video, music, 3D worlds) in real-time.</p>
+                </div>
+            </div>
+            <!-- 2028: Multi-Modal AI Systems (Left) -->
+            <div class="timeline-item left">
+                <div>
+                    <h3>2028: Multi-Modal AI Systems</h3>
+                    <p>The convergence of models allows a single AI to seamlessly process and generate text, image, video, and code simultaneously.</p>
+                </div>
+            </div>
+            <!-- 2033: Contextual AGI Prototypes (Right) -->
+            <div class="timeline-item right">
+                <div>
+                    <h3>2033: Contextual AGI Prototypes</h3>
+                    <p>Early Artificial General Intelligence systems emerge, capable of human-level general reasoning, abstract thought, and self-correction.</p>
+                </div>
+            </div>
+            <!-- 2040: Autonomous Infrastructure (Left) -->
+             <div class="timeline-item left">
+                <div>
+                    <h3>2040: Autonomous Infrastructure</h3>
+                    <p>AI manages global logistics, personalized energy grids, and resource distribution, optimizing efficiency on a planetary scale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ethics" class="reveal">
+        <h2>System Alignment Protocol</h2>
+        
+        <div id="alignment-meter-container">
+            <div id="alignment-status">Alignment: 50% - UNSTABLE</div>
+            
+            <div class="meter-bar-container">
+                <div id="alignment-bar" style="width: 50%; background-color: #f7b32b; box-shadow: 0 0 10px #f7b32b;"></div>
+            </div>
+            
+            <div class="alignment-actions">
+                <button onclick="adjustAlignment('safety', 10)">+ Safety (Control)</button>
+                <button onclick="adjustAlignment('transparency', 5)">+ Transparency (Explainability)</button>
+                <button onclick="adjustAlignment('bias', -15)">- Bias (Fairness)</button>
+            </div>
+            <div class="feedback-message" id="alignment-feedback">Current Status: System integrity at risk of compromise. Achieve 75% for optimal operation.</div>
+        </div>
+    </section>
+    
+    <section id="helper" class="reveal">
+        <h2>AI Helper Chatbot</h2>
+        <p style="text-align: center; margin-bottom: 20px;">Engage the simulated AI for conceptual queries.</p>
+        
+        <div class="api-warning">
+            ⚠️ **API SECURITY WARNING** ⚠️<br>
+            Live AI connection is disabled. This chatbot is a simulation. It cannot be set up for real-time operation due to API key security protocols.
+        </div>
+
+        <div id="chatbot-container">
+            <div class="chat-window" id="chat-window">
+                <div class="chat-message ai-message">
+                    Hello User. I am Protocol 7.4, your simulated AI guide for the AI Universe. Ask me about concepts like neural nets or machine learning.
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question here (e.g., 'What is AGI?')" onkeydown="if(event.key === 'Enter') handleChatInput()">
+                <button id="send-button" onclick="handleChatInput()">SEND</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="fun-zone" class="reveal">
+        <h2>AI Fun Zone</h2>
+        <p>Click the circuit nodes to activate them and discover patterns!</p>
+        <div id="circuit-grid-container">
+            </div>
+    </section>
+    
+    <div id="vault-message">
+        <p>:: VAULT PROTOCOL UNLOCKED ::</p>
+        <p style="font-size: 0.9em;">Access Code: [AGI-CORE-ALPHA]. The future is already running.</p>
+    </div>
+
+    <footer>
+        <div id="binary-status-bar">
+            <span id="binary-stream"></span>
+        </div>
+        <div class="footer-content-wrapper">
+            <p>&copy; 2025 AI Universe. Protocol Version 4.2 (Updated). Access Granted.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- AI Alignment Meter Logic (Unchanged) ---
+        let alignmentScore = 50;
+        const maxScore = 100;
+
+        function updateAlignmentDisplay() {
+            const bar = document.getElementById('alignment-bar');
+            const status = document.getElementById('alignment-status');
+            
+            alignmentScore = Math.max(0, Math.min(maxScore, alignmentScore));
+
+            let color, shadow, message;
+
+            if (alignmentScore >= 80) {
+                color = '#00ff99'; 
+                shadow = '0 0 15px #00ff99';
+                message = "Optimal Alignment: System is secure, ethical, and fully transparent.";
+                status.textContent = `Alignment: ${alignmentScore}% - OPTIMAL`;
+            } else if (alignmentScore >= 40) {
+                color = '#f7b32b'; 
+                shadow = '0 0 10px #f7b32b';
+                message = "Unstable Alignment: Ethical risk detected. Increase parameters to restore stability.";
+                status.textContent = `Alignment: ${alignmentScore}% - UNSTABLE`;
+            } else {
+                color = '#ff3366'; 
+                shadow = '0 0 15px #ff3366';
+                message = "CRITICAL FAILURE: Core ethical framework compromised. Immediate action required!";
+                status.textContent = `Alignment: ${alignmentScore}% - CRITICAL`;
+            }
+
+            bar.style.width = alignmentScore + '%';
+            bar.style.backgroundColor = color;
+            bar.style.boxShadow = shadow;
+            document.getElementById('alignment-feedback').textContent = message;
+        }
+
+        function adjustAlignment(metric, change) {
+            alignmentScore += change;
+            
+            // Simulating complexity and decay
+            if (change > 0) {
+                alignmentScore -= 2; 
+            } else {
+                alignmentScore += 5; 
+            }
+            updateAlignmentDisplay();
+        }
+        
+        // --- Dynamic Binary Status Bar Logic (Unchanged) ---
+        function generateBinaryStream() {
+            const streamElement = document.getElementById('binary-stream');
+            let binaryString = '';
+            for (let i = 0; i < 500; i++) {
+                binaryString += Math.round(Math.random());
+                if (i % 50 === 0) {
+                    binaryString += ' | STATUS_CHECK:OK | ';
+                }
+                if (i % 100 === 0) {
+                    binaryString += ' | DATA_PING:47MS | ';
+                }
+            }
+            streamElement.textContent = binaryString + binaryString;
+
+            setInterval(() => {
+                const text = streamElement.textContent.split('');
+                const randomIndex = Math.floor(Math.random() * text.length);
+                text[randomIndex] = Math.random() < 0.5 ? Math.round(Math.random()).toString() : '#';
+                streamElement.textContent = text.join('');
+            }, 100);
+        }
+
+        // --- AI Helper Chatbot Logic (Unchanged) ---
+        const chatWindow = document.getElementById('chat-window');
+        const chatInput = document.getElementById('chat-input');
+        
+        function addMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('chat-message');
+            msgDiv.classList.add(sender === 'user' ? 'user-message' : 'ai-message');
+            msgDiv.textContent = text;
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight; 
+        }
+
+        function handleChatInput() {
+            const userText = chatInput.value.trim();
+            if (userText === '') return;
+
+            // 1. Display user message
+            addMessage(userText, 'user');
+            chatInput.value = '';
+
+            // 2. Display AI response (simulation + API warning)
+            setTimeout(() => {
+                let aiResponse = `QUERY: ${userText.toUpperCase()}. The core system has received your request. However, real-time processing cannot be initiated. Access to external AI models is prohibited due to strict API key security protocols (Code 77-Alpha). Please refer to the static sections for information.`;
+                addMessage(aiResponse, 'ai');
+            }, 500); 
+        }
+
+        // --- Circuit Grid Fun Zone Logic (Unchanged) ---
+        const circuitGridContainer = document.getElementById('circuit-grid-container');
+        const gridSize = 60; 
+
+        for (let i = 0; i < gridSize; i++) {
+            const cell = document.createElement('div');
+            cell.classList.add('circuit-cell');
+            cell.addEventListener('click', () => {
+                cell.classList.toggle('active');
+            });
+            circuitGridContainer.appendChild(cell);
+        }
+
+        // --- AI Time Lock Vault Logic (Unchanged) ---
+        let vaultSequence = [1, 3, 2]; 
+        let userSequence = [];
+        const vaultMessage = document.getElementById('vault-message');
+        
+        function initTimeLockVault() {
+            const keyCards = document.querySelectorAll('[data-vault-key]');
+            
+            keyCards.forEach(card => {
+                card.addEventListener('click', (event) => {
+                    const key = parseInt(event.currentTarget.getAttribute('data-vault-key'));
+                    
+                    // Ignore clicks if the vault is already open
+                    if (vaultMessage.style.display === 'block') return;
+
+                    userSequence.push(key);
+                    
+                    // Check if the current sequence matches the beginning of the vault sequence
+                    let isMatch = true;
+                    for(let i = 0; i < userSequence.length; i++) {
+                        if (userSequence[i] !== vaultSequence[i]) {
+                            isMatch = false;
+                            break;
+                        }
+                    }
+
+                    if (!isMatch) {
+                        // Incorrect key, reset sequence
+                        userSequence = [];
+                        console.log("Vault Protocol: Key Rejected. Sequence reset.");
+                    } else if (userSequence.length === vaultSequence.length) {
+                        // Sequence completed and matched
+                        console.log("Vault Protocol: ACCESS GRANTED.");
+                        vaultMessage.style.display = 'block';
+                        vaultMessage.style.opacity = '1';
+                        userSequence = []; 
+                    }
+                });
+            });
+        }
+
+
+        // --- Core Loading and Reveal Script (Unchanged) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.getElementById('loading-screen');
+            const sections = document.querySelectorAll('.reveal');
+            const loaderBar = document.querySelector('.loader-bar');
+            
+            // Initialize features
+            updateAlignmentDisplay();
+            generateBinaryStream(); 
+            updateDataPulse(); 
+            initTimeLockVault(); 
+            
+            // Hamburger menu logic
+            const nav = document.getElementById('main-nav');
+            const menuToggle = document.getElementById('menu-toggle');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    nav.classList.toggle('nav-open');
+                });
+                
+                // Close menu when a link is clicked
+                nav.querySelectorAll('#nav-items-container a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (nav.classList.contains('nav-open')) {
+                            nav.classList.remove('nav-open');
+                        }
+                    });
+                });
+            }
+
+
+            loaderBar.style.transition = 'width 3.5s linear';
+            loaderBar.style.width = '100%';
+
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0'; 
+
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+
+                    document.querySelector('header').style.opacity = '1';
+                    document.querySelector('header').style.transform = 'translateY(0)';
+                    document.querySelector('nav').style.opacity = '1';
+                    document.querySelector('nav').style.transform = 'translateY(0)';
+
+                    sections.forEach(section => {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    });
+                    document.querySelector('footer').style.opacity = '1';
+                    document.querySelector('footer').style.transform = 'translateY(0)';
+                    
+                }, 500); 
+                
+            }, 3500); 
+
+
+            // --- Parallax on Scroll for Background (Unchanged) ---
+            function updateDataPulse() {
+                const pulse = document.getElementById('data-pulse');
+                const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                
+                if (scrollHeight > 0) {
+                    const scrolled = (scrollTop / scrollHeight) * 100;
+                    pulse.style.width = scrolled + '%';
+                } else {
+                    pulse.style.width = '0%';
+                }
+            }
+            window.addEventListener('scroll', updateDataPulse);
+            
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                document.body.style.setProperty('--scroll', -scrolled * 0.1 + 'px'); 
+            });
+        });
+    </script>
+</body>
+</html>

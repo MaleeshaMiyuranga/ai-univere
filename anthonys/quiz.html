@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Quiz - Protocol Test</title>
+    <style>
+        /* --- General Setup --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            background: #06141b; 
+            color: #00ff99;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- Quiz Container (Central Brain) --- */
+        #quiz-container {
+            background: rgba(1, 10, 15, 0.95);
+            border: 3px solid #4a00e0;
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 0 40px rgba(0,255,153,0.5);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00ff99;
+            text-shadow: 0 0 10px #4a00e0;
+        }
+
+        /* --- Question Area --- */
+        .question-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border: 1px solid #00ff99;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        .question-box p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* --- Answer Options (Buttons) --- */
+        .options-container button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #06141b;
+            color: #00ff99;
+            border: 2px solid #4a00e0;
+            border-radius: 5px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-size: 1em;
+        }
+        .options-container button:hover:not([disabled]) {
+            background: #4a00e0;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 0, 224, 0.5);
+        }
+
+        /* --- Feedback Styles (Correct/Incorrect) --- */
+        .options-container button.correct {
+            background: #00b377; /* Darker Green */
+            border-color: #00ff99;
+            color: #000;
+            font-weight: bold;
+        }
+        .options-container button.incorrect {
+            background: #cc0000; /* Darker Red */
+            border-color: #ff0000;
+            color: #fff;
+            font-weight: bold;
+        }
+        .options-container button:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+        
+        /* --- Navigation & Status --- */
+        #controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+        #score-tracker, #feedback {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1em;
+            color: #4a00e0;
+            text-shadow: 0 0 5px #00ff99;
+        }
+        #feedback {
+            color: #ffcc00; /* Amber for neutral feedback */
+        }
+        #next-btn {
+            padding: 10px 20px;
+            background: #00ff99;
+            color: #06141b;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        #next-btn:hover {
+            background: #4a00e0;
+            color: #fff;
+        }
+
+        /* --- Result Screen --- */
+        #results {
+            text-align: center;
+            padding: 30px;
+            border: 2px dashed #00ff99;
+            border-radius: 10px;
+            display: none;
+        }
+        #results h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ff99;
+            margin-bottom: 20px;
+        }
+        #results p {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+        }
+        #restart-btn {
+            padding: 10px 25px;
+            background: #4a00e0;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin-right: 15px; /* Spacing between the two result buttons */
+        }
+        #restart-btn:hover {
+            background: #00ff99;
+            color: #06141b;
+        }
+        
+        /* --- UNIQUE MAIN WEBSITE BUTTON STYLES --- */
+        #main-website-btn {
+            padding: 12px 30px;
+            /* Confirmed to be a hyperlink to index.html */
+            background: linear-gradient(90deg, #4a00e0 0%, #00ff99 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(0, 255, 153, 0.7);
+            animation: pulseGlow 2s infinite alternate;
+        }
+        #main-website-btn:hover {
+            background: linear-gradient(90deg, #00ff99 0%, #4a00e0 100%);
+            box-shadow: 0 0 25px rgba(74, 0, 224, 1);
+            transform: scale(1.05);
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 10px #00ff99; }
+            to { box-shadow: 0 0 20px #00ff99, 0 0 30px #4a00e0; }
+        }
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 600px) {
+            #quiz-container { padding: 25px; }
+            h1 { font-size: 2em; }
+            .question-box p { font-size: 1em; }
+            .options-container button { font-size: 0.9em; padding: 10px; }
+            #controls { flex-direction: column; }
+            #next-btn { margin-top: 15px; width: 100%; }
+            #restart-btn, #main-website-btn { display: block; width: 100%; margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h1>AI Knowledge Protocol Test</h1>
+
+    <!-- Question Display Area -->
+    <div id="quiz-area">
+        <div id="current-question-display" class="question-box">
+            <!-- Question text and options generated by JS -->
+        </div>
+
+        <div id="controls">
+            <span id="score-tracker">Score: 0/5</span>
+            <span id="feedback">Awaiting Input...</span>
+            <button id="next-btn" onclick="nextQuestion()" disabled>Next &gt;</button>
+        </div>
+    </div>
+
+    <!-- Results Display Area -->
+    <div id="results">
+        <h2>Protocol Complete!</h2>
+        <p id="final-score"></p>
+        <div>
+            <button id="restart-btn" onclick="initializeQuiz()">Re-Calibrate</button>
+            <!-- THIS BUTTON HYPERLINKS TO index.html -->
+            <a href="index.html" id="main-website-btn">Go to Main Website</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- Quiz Data ---
+    const quizData = [
+        {
+            question: "Q1: What is the primary technique that allows AI systems to learn patterns and make decisions from data without explicit programming?",
+            options: ["A. Data Structuring", "B. Machine Learning", "C. Quantum Entanglement", "D. Heuristic Programming"],
+            answer: "B. Machine Learning"
+        },
+        {
+            question: "Q2: Which type of AI is designed to process and analyze massive amounts of data, often used for tasks like image recognition and natural language processing?",
+            options: ["A. Symbolic AI", "B. Shallow Learning", "C. Deep Learning", "D. Narrow AI"],
+            answer: "C. Deep Learning"
+        },
+        {
+            question: "Q3: What term is used to describe an AI that has the ability to understand, learn, and apply intelligence to solve *any* problem a human can?",
+            options: ["A. Artificial Narrow Intelligence (ANI)", "B. Artificial General Intelligence (AGI)", "C. Supervised Learning", "D. Algorithmic Bias"],
+            answer: "B. Artificial General Intelligence (AGI)"
+        },
+        {
+            question: "Q4: In the context of AI ethics, what is the 'Black Box' problem?",
+            options: ["A. An AI that operates in total darkness.", "B. When an AI's decision-making process is too complex to be understood by humans.", "C. A security flaw that allows unauthorized access to data.", "D. A problem solvable only by quantum computers."],
+            answer: "B. When an AI's decision-making process is too complex to be understood by humans."
+        },
+        {
+            question: "Q5: Which application is typically NOT associated with current-generation Narrow AI (ANI)?",
+            options: ["A. Virtual Assistants (Siri/Alexa)", "B. Self-Driving Cars", "C. Autonomous Space Exploration", "D. Creating complex new scientific theories from scratch."],
+            answer: "D. Creating complex new scientific theories from scratch."
+        }
+    ];
+
+    // --- State Variables ---
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let questionAnswered = false;
+
+    // --- DOM Elements ---
+    const quizArea = document.getElementById('quiz-area');
+    const resultsDiv = document.getElementById('results');
+    const questionDisplay = document.getElementById('current-question-display');
+    const scoreTracker = document.getElementById('score-tracker');
+    const feedbackSpan = document.getElementById('feedback');
+    const nextBtn = document.getElementById('next-btn');
+    const finalScoreDisplay = document.getElementById('final-score');
+
+    // --- Core Functions ---
+
+    function initializeQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        questionAnswered = false;
+        
+        quizArea.style.display = 'block';
+        resultsDiv.style.display = 'none';
+        
+        scoreTracker.textContent = `Score: ${score}/${quizData.length}`;
+        feedbackSpan.textContent = 'Awaiting Input...';
+        nextBtn.disabled = true;
+        
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const data = quizData[currentQuestionIndex];
+        questionAnswered = false;
+        feedbackSpan.textContent = 'Awaiting Input...';
+        nextBtn.disabled = true;
+
+        // Construct HTML for the question and options
+        let html = `<p>Q${currentQuestionIndex + 1}: ${data.question.substring(data.question.indexOf(':') + 2)}</p><div class="options-container">`;
+        data.options.forEach(option => {
+            // Encode the answer to safely pass it through HTML attributes
+            const encodedAnswer = data.answer.replace(/'/g, "\\'");
+            html += `<button onclick="checkAnswer(this, '${encodedAnswer}')">${option}</button>`;
+        });
+        html += `</div>`;
+
+        questionDisplay.innerHTML = html;
+    }
+
+    function checkAnswer(selectedButton, correctAnswer) {
+        if (questionAnswered) return; 
+
+        const allButtons = selectedButton.parentNode.querySelectorAll('button');
+        questionAnswered = true;
+        nextBtn.disabled = false;
+        
+        const selectedAnswerText = selectedButton.textContent;
+
+        // Check if the selected answer is correct
+        if (selectedAnswerText === correctAnswer) {
+            score++;
+            feedbackSpan.textContent = '✅ Access Granted: Correct!';
+        } else {
+            selectedButton.classList.add('incorrect');
+            feedbackSpan.textContent = '❌ Access Denied: Incorrect.';
+        }
+        
+        // Highlight the correct answer and disable all buttons
+        allButtons.forEach(btn => {
+            btn.disabled = true;
+            if (btn.textContent === correctAnswer) {
+                btn.classList.add('correct');
+            }
+        });
+        
+        scoreTracker.textContent = `Score: ${score}/${quizData.length}`;
+    }
+
+    function nextQuestion() {
+        if (!questionAnswered) return; 
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < quizData.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        quizArea.style.display = 'none';
+        resultsDiv.style.display = 'block';
+
+        const percentage = (score / quizData.length) * 100;
+        let message = `You scored ${score} out of ${quizData.length}. (${percentage.toFixed(0)}%)`;
+
+        if (score === quizData.length) {
+            message += " Excellent! Protocol Mastery Achieved.";
+        } else if (score >= quizData.length / 2) {
+            message += " Good. Core Knowledge Protocol Established.";
+        } else {
+            message += " Insufficient data. Re-Calibration Recommended.";
+        }
+
+        finalScoreDisplay.textContent = message;
+    }
+
+    // Initialize the quiz when the page loads
+    window.onload = initializeQuiz;
+</script>
+
+</body>
+</html>
